@@ -1,0 +1,17 @@
+{
+  "apiVersion": 3,
+  "name": "pelican/download",
+  "title": "Pelican PDF Download",
+  "category": "widgets",
+  "icon": "download",
+  "description": "Link to a downloadable WooCommerce product sheet.",
+  "textdomain": "pelican-pdf-product-sheets",
+  "attributes": {
+    "productId": { "type": "integer", "default": 0 },
+    "label": { "type": "string", "default": "" },
+    "textAlign": { "type": "string", "enum": ["left", "center", "right"] }
+  },
+  "usesContext": ["postId"],
+  "supports": { "html": false },
+  "editorScript": "pelican-pdf-product-sheets-editor"
+}

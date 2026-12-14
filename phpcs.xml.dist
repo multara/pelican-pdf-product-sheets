@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<ruleset name="Pelican">
+	<description>WordPress standards for the plugin, with Composer PSR-4 filenames.</description>
+	<file>pelican-pdf-product-sheets.php</file>
+	<file>uninstall.php</file>
+	<file>src</file>
+	<file>templates/admin</file>
+	<rule ref="WordPress-Extra">
+		<exclude name="WordPress.Files.FileName.InvalidClassFileName"/>
+		<exclude name="Generic.Functions.CallTimePassByReference"/>
+		<exclude name="WordPress.Files.FileName.NotHyphenatedLowercase"/>
+	</rule>
+	<rule ref="WordPress.WP.Capabilities">
+		<properties>
+			<property name="custom_capabilities" type="array">
+				<element value="manage_woocommerce"/>
+			</property>
+		</properties>
+	</rule>
+	<config name="minimum_supported_wp_version" value="7.0"/>
+</ruleset>

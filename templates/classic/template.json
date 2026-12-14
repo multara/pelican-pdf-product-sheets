@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "pelican/classic",
+  "documentType": "pelican/product-sheet",
+  "page": {
+    "orientation": "portrait"
+  },
+  "blocks": [
+    { "id": "logo", "type": "pelican/store-logo", "settings": { "size": "standard" } },
+    { "id": "contact", "type": "pelican/store-contact" },
+    { "id": "brand-gap", "type": "pelican/spacer", "settings": { "height": 8 } },
+    { "id": "title", "type": "pelican/product-title", "settings": { "size": "large" } },
+    { "id": "sku", "type": "pelican/product-sku" },
+    { "id": "price", "type": "pelican/product-price" },
+    { "id": "image", "type": "pelican/product-image", "style": { "align": "center" } },
+    { "id": "description", "type": "pelican/product-description" },
+    { "id": "dimensions", "type": "pelican/product-dimensions", "style": { "keepWithNext": true } },
+    { "id": "weight", "type": "pelican/product-weight" },
+    { "id": "attributes", "type": "pelican/product-attributes", "settings": { "density": "compact" } },
+    { "id": "link-divider", "type": "pelican/divider" },
+    { "id": "link", "type": "pelican/product-url" },
+    { "id": "footer", "type": "pelican/store-footer" }
+  ]
+}

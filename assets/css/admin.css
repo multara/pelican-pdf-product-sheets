@@ -1,0 +1,206 @@
+.pelican-admin {
+	--pelican-ink: #172434;
+	--pelican-muted: #46566a;
+	--pelican-accent: #26384d;
+	--pelican-line: #dce2ea;
+	--pelican-soft: #f3f6f9;
+	color: var(--pelican-ink);
+	max-width: 1190px;
+	margin-top: 24px;
+}
+
+.pelican-admin [hidden] { display: none !important; }
+.pelican-admin .pelican-header {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	border: 1px solid var(--pelican-line);
+	border-radius: 12px;
+	padding: 22px 24px;
+	margin-bottom: 22px;
+	background: #fff;
+	box-shadow: 0 1px 2px rgb(30 45 65 / 5%);
+}
+
+.pelican-admin .pelican-header h1 {
+	padding: 0;
+	color: var(--pelican-ink);
+	font-size: clamp(22px, 3vw, 29px);
+	font-weight: 650;
+	line-height: 1.2;
+	letter-spacing: -0.025em;
+}
+
+.pelican-admin .pelican-header p { margin: 5px 0 0; color: var(--pelican-muted); font-size: 14px; }
+
+.pelican-admin .pelican-mark,
+.pelican-admin .pelican-template-icon {
+	display: grid;
+	place-items: center;
+	flex: 0 0 46px;
+	width: 46px;
+	height: 46px;
+	border-radius: 10px;
+	background: var(--pelican-accent);
+	color: #fff;
+	font-size: 23px;
+}
+
+.pelican-admin .pelican-layout { display: grid; grid-template-columns: 184px minmax(0, 1fr); gap: 22px; }
+.pelican-admin .pelican-content { min-width: 0; }
+.pelican-admin .pelican-nav {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	align-self: start;
+	padding: 7px;
+	background: #fff;
+	border: 1px solid var(--pelican-line);
+	border-radius: 10px;
+}
+
+.pelican-admin .pelican-nav a {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 10px 12px;
+	border-radius: 6px;
+	color: var(--pelican-muted);
+	text-decoration: none;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.pelican-admin .pelican-nav a:hover { background: var(--pelican-soft); color: var(--pelican-ink); }
+.pelican-admin .pelican-nav a[aria-current="page"] { background: var(--pelican-accent); color: #fff; }
+.pelican-admin .pelican-nav .dashicons { width: 18px; height: 18px; font-size: 18px; }
+.pelican-admin :is(a, button, input, select, textarea, summary):focus-visible {
+	outline: 2px solid #23588a;
+	outline-offset: 3px;
+}
+
+.pelican-admin .pelican-section-title {
+	margin: 0 0 14px;
+	font-size: 23px;
+	line-height: 1.3;
+	color: var(--pelican-ink);
+}
+
+.pelican-admin .pelican-stack { display: grid; gap: 14px; }
+.pelican-admin .pelican-card {
+	min-width: 0;
+	padding: 19px 22px;
+	border: 1px solid var(--pelican-line);
+	border-radius: 10px;
+	background: #fff;
+	box-shadow: 0 1px 2px rgb(30 45 65 / 5%);
+}
+.pelican-admin .pelican-card h3 { margin: 0 0 8px; color: var(--pelican-ink); font-size: 16px; line-height: 1.35; }
+.pelican-admin .pelican-card .description { margin: 0; color: var(--pelican-muted); font-size: 13px; line-height: 1.5; }
+.pelican-admin .pelican-card > p:last-child { margin-bottom: 0; }
+
+.pelican-admin .pelican-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 15px 18px;
+	margin-top: 14px;
+}
+
+.pelican-admin .pelican-paper-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pelican-admin .pelican-field { display: flex; min-width: 0; flex-direction: column; gap: 5px; }
+.pelican-admin .pelican-full { grid-column: 1 / -1; }
+.pelican-admin .pelican-field label,
+.pelican-admin .pelican-check-row label { font-weight: 600; }
+.pelican-admin .pelican-field :is(input, select, textarea) {
+	width: 100%;
+	max-width: none;
+	min-height: 38px;
+	margin: 0;
+	border-color: #8995a4;
+	border-radius: 5px;
+	color: var(--pelican-ink);
+}
+.pelican-admin .pelican-field textarea { padding: 8px 10px; resize: vertical; }
+
+.pelican-admin .pelican-check-row {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	padding: 11px 12px;
+	border-radius: 7px;
+	background: var(--pelican-soft);
+}
+.pelican-admin .pelican-check-row input[type="checkbox"] { margin: 2px 0 0; }
+.pelican-admin .pelican-field-choices {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 8px;
+	margin: 13px 0 0;
+}
+.pelican-admin .pelican-field-choices label {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	padding: 8px 10px;
+	border: 1px solid var(--pelican-line);
+	border-radius: 6px;
+}
+.pelican-admin .pelican-field-choices input[type="checkbox"] { margin: 0; }
+
+.pelican-admin .pelican-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+.pelican-admin .pelican-actions .button,
+.pelican-admin .pelican-details .button { min-height: 36px; padding: 0 13px; line-height: 34px; }
+.pelican-admin .button-primary { border-color: var(--pelican-accent); background: var(--pelican-accent); color: #fff; }
+.pelican-admin .button-primary:hover { border-color: #152639; background: #152639; color: #fff; }
+.pelican-admin .pelican-details { padding-top: 13px; padding-bottom: 13px; }
+.pelican-admin summary { cursor: pointer; font-weight: 600; }
+.pelican-admin .pelican-reset { margin-top: 20px; }
+.pelican-admin .pelican-media { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 15px; }
+.pelican-admin .pelican-media-preview {
+	display: grid;
+	place-items: center;
+	width: 102px;
+	height: 82px;
+	border: 1px dashed #8995a4;
+	border-radius: 8px;
+	background: var(--pelican-soft);
+	color: var(--pelican-muted);
+}
+.pelican-admin .pelican-media-preview img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+.pelican-admin .pelican-media-actions,
+.pelican-admin .pelican-media-manual,
+.pelican-admin .pelican-preview-form > .pelican-actions { margin-top: 12px; }
+.pelican-admin .pelican-media-manual .pelican-field { max-width: 240px; margin-top: 7px; }
+.pelican-admin #pelican-logo-status:empty { margin: 0; }
+.pelican-admin #pelican-logo-status { margin-top: 7px; }
+.pelican-admin .pelican-template-card { display: flex; align-items: center; gap: 13px; }
+.pelican-admin .pelican-template-card h3 { margin-bottom: 3px; }
+.pelican-admin .pelican-template-icon { background: var(--pelican-soft); color: var(--pelican-accent); }
+.pelican-admin .pelican-preview-heading { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.pelican-admin .pelican-preview-body { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--pelican-line); }
+.pelican-admin .pelican-pdf-frame { display: block; width: 100%; height: clamp(380px, 68vh, 850px); margin-top: 10px; border: 1px solid var(--pelican-line); border-radius: 6px; }
+.pelican-admin .pelican-reference { display: grid; margin: 12px 0 0; }
+.pelican-admin .pelican-reference > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 8px 0; border-top: 1px solid var(--pelican-line); }
+.pelican-admin .pelican-reference dt,
+.pelican-admin .pelican-troubleshooting dt { font-weight: 600; }
+.pelican-admin .pelican-reference dd,
+.pelican-admin .pelican-troubleshooting dd { margin: 0; overflow-wrap: anywhere; }
+.pelican-admin .pelican-reference code { white-space: normal; }
+.pelican-admin .pelican-troubleshooting dd { margin: 3px 0 14px; color: var(--pelican-muted); }
+.pelican-admin .pelican-steps { margin-bottom: 14px; }
+.pelican-admin .notice.inline { margin: 0 0 12px; }
+
+@media (max-width: 960px) {
+	.pelican-admin .pelican-layout { grid-template-columns: minmax(0, 1fr); gap: 15px; }
+	.pelican-admin .pelican-nav { flex-direction: row; flex-wrap: wrap; }
+}
+
+@media (max-width: 570px) {
+	.pelican-admin .pelican-header,
+	.pelican-admin .pelican-card { padding: 14px; }
+	.pelican-admin .pelican-header { gap: 10px; }
+	.pelican-admin .pelican-grid,
+	.pelican-admin .pelican-field-choices { grid-template-columns: minmax(0, 1fr); }
+	.pelican-admin .pelican-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.pelican-admin .pelican-reference > div { grid-template-columns: minmax(0, 1fr); }
+}
