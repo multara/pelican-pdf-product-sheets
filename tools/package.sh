@@ -16,23 +16,16 @@ work=$(mktemp -d "${TMPDIR:-/tmp}/pelican-package.XXXXXXXX")
 trap 'rm -rf "$work"' EXIT HUP INT TERM
 slug=pelican-pdf-product-sheets
 stage="$work/$slug"
-mkdir -p "$stage/vendor/composer"
+mkdir -p "$stage/vendor/composer" "$stage/docs"
 cp -R assets blocks src templates "$stage/"
-cp pelican-pdf-product-sheets.php readme.txt README.md CHANGELOG.md LICENSE uninstall.php composer.json composer.lock "$stage/"
-mkdir "$stage/docs"
-for doc in docs/*.md; do
-	case "$doc" in
-		docs/PRO-*) continue ;;
-	esac
-	cp "$doc" "$stage/docs/"
-done
+cp pelican-pdf-product-sheets.php uninstall.php readme.txt LICENSE THIRD-PARTY-LICENSES.md "$stage/"
 cp docs/DEJAVU-LICENSE.txt "$stage/docs/"
-# Keep the notice with the other documentation in the installed plugin.
-sed -e 's|](LICENSE)|](../LICENSE)|g' -e 's|](composer.lock)|](../composer.lock)|g' \
-	-e 's|](docs/|](|g' -e 's|](vendor/|](../vendor/|g' THIRD-PARTY-LICENSES.md > "$stage/docs/THIRD-PARTY-LICENSES.md"
-sed 's|](THIRD-PARTY-LICENSES.md)|](docs/THIRD-PARTY-LICENSES.md)|g' README.md > "$stage/README.md"
 
 cp -R vendor/dompdf vendor/masterminds vendor/sabberworm "$stage/vendor/"
+find "$stage/vendor" -type f \( \
+	-name 'README.md' -o -name 'CHANGELOG.md' -o -name 'RELEASE.md' -o \
+	-name 'SECURITY.md' -o -name 'UPGRADING.md' -o -name 'composer.json' \
+\) -delete
 rm -f "$stage/vendor/dompdf/dompdf/phpunit.xml" "$stage/vendor/masterminds/html5/bin/entities.php"
 # The Classic renderer uses DejaVu. Omit Adobe AFMs and their font map entries.
 fonts="$stage/vendor/dompdf/dompdf/lib/fonts"

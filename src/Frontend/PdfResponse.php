@@ -55,10 +55,6 @@ final class PdfResponse {
 	}
 
 	private function serve( bool $preview ): never {
-		if ( function_exists( 'ini_set' ) ) {
-			// phpcs:ignore WordPress.PHP.IniSet.display_errors_Disallowed, PluginCheck.CodeAnalysis.PHPErrorReporting.IniDirectiveDisplay_errors, Squiz.PHP.DiscouragedFunctions.Discouraged -- Keep renderer warnings and fatal details out of HTTP responses.
-			ini_set( 'display_errors', '0' );
-		}
 		nocache_headers();
 		header( 'Cache-Control: private, no-store, max-age=0' );
 		header( 'X-Content-Type-Options: nosniff' );

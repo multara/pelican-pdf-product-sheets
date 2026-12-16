@@ -1,6 +1,6 @@
 # Third-party licenses
 
-Pelican source is distributed under [GPL-3.0-or-later](LICENSE). The bundled components retain their original licenses. Package source URLs and exact revisions appear under `source` in [composer.lock](composer.lock). The scoped library files are readable PHP. The [development guide](docs/DEVELOPMENT.md) describes the build.
+Pelican source is distributed under [GPL-3.0-or-later](LICENSE). The bundled components retain their original licenses. The companion source archive contains the build instructions and the Composer lockfile with the exact upstream source URLs and revisions. The scoped library files are readable PHP.
 
 | Component | Release | License and notice |
 | --- | --- | --- |

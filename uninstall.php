@@ -1,13 +1,16 @@
 <?php
 /**
- * Remove only the plugin option, on sites that explicitly enabled removal.
+ * Remove quota storage and optionally remove plugin settings.
  *
  * @package Pelican
  */
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
-$pelican_delete_settings = static function () {
+require_once __DIR__ . '/src/Frontend/DownloadLimit.php';
+
+$pelican_uninstall_site = static function () {
+	Pelican\Frontend\DownloadLimit::uninstall();
 	$option   = 'pelican_pdf_product_sheets_settings';
 	$settings = get_option( $option );
 	if ( is_array( $settings ) && true === ( $settings['remove_on_uninstall'] ?? false ) ) {
@@ -16,7 +19,7 @@ $pelican_delete_settings = static function () {
 };
 
 if ( ! is_multisite() ) {
-	$pelican_delete_settings();
+	$pelican_uninstall_site();
 	return;
 }
 
@@ -34,7 +37,7 @@ do {
 	foreach ( $pelican_sites as $pelican_site ) {
 		switch_to_blog( (int) $pelican_site );
 		try {
-			$pelican_delete_settings();
+			$pelican_uninstall_site();
 		} finally {
 			restore_current_blog();
 		}

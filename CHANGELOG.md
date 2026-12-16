@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- Store rate limits and render locks in protected per-site WordPress uploads storage and remove them on uninstall.
+- Respect the site’s PHP error display settings when serving PDFs.
+
 ## 1.0.0
 
 - Introduced local Classic PDF product sheets for eligible simple and parent variable WooCommerce products.

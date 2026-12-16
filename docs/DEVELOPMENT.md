@@ -35,4 +35,4 @@ The script installs the locked production packages, removes unused Adobe font me
 
 The installation archive contains the scoped runtime source and legal notices. The companion source archive supplies the unscoped Pelican sources, build scripts and test runners. Reproduce the build from that archive with a fresh Composer vendor directory. Provide the source archive or a verified public source URL with the directory submission.
 
-See [PDF engine](PDF-ENGINE.md) for resource limits and [test report](TEST-REPORT.md) for current results.
+See [PDF engine](PDF-ENGINE.md) for resource limits.
