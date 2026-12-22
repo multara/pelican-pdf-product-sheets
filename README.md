@@ -2,7 +2,7 @@
 
 Pelican creates on-demand Classic PDF product sheets for WooCommerce. The download link can appear automatically on supported product templates or be inserted with the Pelican PDF Download block or the `[pelican_pdf]` shortcode.
 
-Install the production ZIP in WordPress, activate WooCommerce and Pelican, and open **WooCommerce → Product Sheets**. Pelican declares WordPress 7.0+, WooCommerce 11.3.2+ and PHP 8.1+. The server needs DOM, mbstring, iconv, GD with JPEG and PNG support, writable WordPress uploads, and private writable system temporary storage.
+Install the production ZIP in WordPress, activate WooCommerce and Pelican, and open **WooCommerce → Product Sheets**. Pelican declares WordPress 7.0+, WooCommerce 11.3.2+ and PHP 8.1+. The server needs DOM, mbstring, iconv, GD with JPEG and PNG support, and writable WordPress uploads.
 
 - [User guide](docs/USER-GUIDE.md)
 - [Development and packaging](docs/DEVELOPMENT.md)

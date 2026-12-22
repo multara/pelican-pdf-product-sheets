@@ -9,6 +9,6 @@ Install the production ZIP on a WordPress site with active WooCommerce. Open **W
 
 Classic uses the store locale and currency. Parent variable sheets omit variation prices. Missing images are omitted. Descriptions support basic text formatting and links. The bundled fonts cover common Latin and Cyrillic text. Check your own scripts and symbols in preview.
 
-If generation fails, confirm that the product is published, discoverable, password-free and eligible under the store's visibility settings. Check that GD supports JPEG and PNG and the host provides writable WordPress uploads and writable system temporary storage outside the web root. A busy download endpoint may ask visitors to retry.
+If generation fails, confirm that the product is published, discoverable, password-free and eligible under the store's visibility settings. Check that GD supports JPEG and PNG and the host provides writable WordPress uploads. A busy download endpoint may ask visitors to retry.
 
 Deactivation preserves settings. To remove settings on uninstall, enable **Remove settings on uninstall** in General before deleting the plugin. Pelican removes its quota and lock files on uninstall. Products and uploaded media remain in WordPress.

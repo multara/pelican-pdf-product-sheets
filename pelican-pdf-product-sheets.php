@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Pelican – PDF Product Sheets for WooCommerce
  * Description: Generate downloadable product sheets for WooCommerce.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Requires at least: 7.0
  * Requires PHP: 8.1
  * Requires Plugins: woocommerce

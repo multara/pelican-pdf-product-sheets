@@ -1,23 +1,19 @@
 <?php
 namespace Pelican\Frontend;
 
+use Pelican\Core\RuntimeStorage;
+
 final class DownloadLimit {
-	public const WINDOW       = 60;
-	private const PER_CLIENT  = 20;
-	private const PER_SITE    = 60;
-	private const DATA_HEADER = "<?php exit; __halt_compiler();\n";
-	private const QUOTA       = 'quota.php';
-	private const PROTECTION  = array(
-		'.htaccess'  => "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n",
-		'web.config' => '<configuration><system.webServer><security><authorization><clear/><add accessType="Deny" users="*"/></authorization></security></system.webServer></configuration>',
-		'index.html' => '',
-	);
+	public const WINDOW      = 60;
+	private const PER_CLIENT = 20;
+	private const PER_SITE   = 60;
+	private const LEGACY     = 'quota.php';
 
 	/** Returns 200 for an admitted request, 429 for quota exhaustion or 503 for unavailable storage. */
 	public function admit( string $address ): int {
 		$secret    = wp_salt( 'auth' );
-		$directory = $this->directory();
-		$file      = null !== $directory ? $this->open( $directory . '/' . self::QUOTA ) : false;
+		$directory = RuntimeStorage::directory();
+		$file      = null !== $directory ? $this->open( $directory . '/' . self::quota_name( $secret ) ) : false;
 		if ( false === $file ) {
 			return 503;
 		}
@@ -32,7 +28,7 @@ final class DownloadLimit {
 			if ( false === $content ) {
 				return 503;
 			}
-			$state = str_starts_with( $content, self::DATA_HEADER ) ? json_decode( substr( $content, strlen( self::DATA_HEADER ) ), true ) : null;
+			$state = json_decode( $content, true );
 			if ( ( $state['window'] ?? null ) !== $now ) {
 				$state = array(
 					'window'  => $now,
@@ -55,9 +51,16 @@ final class DownloadLimit {
 			if ( ! is_string( $json ) || ! rewind( $file ) ) {
 				return 503;
 			}
-			$data = self::DATA_HEADER . $json;
 			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- Update while holding the quota lock.
-			return strlen( $data ) === fwrite( $file, $data ) && ftruncate( $file, strlen( $data ) ) && fflush( $file ) ? 200 : 503;
+			if ( strlen( $json ) !== fwrite( $file, $json ) || ! ftruncate( $file, strlen( $json ) ) || ! fflush( $file ) ) {
+				return 503;
+			}
+
+			$legacy = RuntimeStorage::path( true );
+			if ( null !== $legacy && ! is_link( $legacy ) && is_file( $legacy . '/' . self::LEGACY ) ) {
+				wp_delete_file( $legacy . '/' . self::LEGACY );
+			}
+			return 200;
 		} finally {
 			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Closing the handle releases its lock.
 			fclose( $file );
@@ -66,12 +69,12 @@ final class DownloadLimit {
 
 	/** @return resource|false A render slot held until the caller closes it. */
 	public function acquire_slot() {
-		$directory = $this->directory();
+		$directory = RuntimeStorage::directory();
 		if ( null === $directory ) {
 			return false;
 		}
 		for ( $slot = 0; $slot < 2; ++$slot ) {
-			$file = $this->open( $directory . '/render-' . $slot );
+			$file = $this->open( $directory . '/' . self::render_name( $slot ) );
 			if ( false !== $file ) {
 				if ( flock( $file, LOCK_EX | LOCK_NB ) ) {
 					return $file;
@@ -83,62 +86,49 @@ final class DownloadLimit {
 		return false;
 	}
 
+	private static function quota_name( string $secret ): string {
+		$site = get_current_blog_id();
+		return 'quota-' . $site . '-' . hash_hmac( 'sha256', 'pelican-download-quota:' . $site, $secret ) . '.json';
+	}
+
+	private static function render_name( int $slot ): string {
+		return 'render-' . get_current_blog_id() . '-' . $slot;
+	}
+
 	/** Remove only this site's known runtime files during uninstall. */
 	public static function uninstall(): void {
-		$directory = self::storage_path();
-		if ( null === $directory || is_link( $directory ) || ! is_dir( $directory ) ) {
-			return;
+		$directory = RuntimeStorage::path();
+		if ( null !== $directory && ! is_link( $directory ) && is_dir( $directory ) ) {
+			$names   = array( self::render_name( 0 ), self::render_name( 1 ) );
+			$pattern = '/^quota-' . get_current_blog_id() . '-[a-f0-9]{64}\.json$/D';
+			$entries = scandir( $directory );
+			foreach ( is_array( $entries ) ? $entries : array() as $name ) {
+				if ( preg_match( $pattern, $name ) ) {
+					$names[] = $name;
+				}
+			}
+			foreach ( $names as $name ) {
+				wp_delete_file( $directory . '/' . $name );
+			}
+			$remaining = scandir( $directory );
+			if ( is_array( $remaining ) && ! array_diff( $remaining, array_merge( array( '.', '..' ), array_keys( RuntimeStorage::PROTECTION ) ) ) ) {
+				self::remove_files( $directory, array_keys( RuntimeStorage::PROTECTION ) );
+			}
 		}
 
-		foreach ( array_merge( array( self::QUOTA, 'render-0', 'render-1' ), array_keys( self::PROTECTION ) ) as $name ) {
+		$legacy = RuntimeStorage::path( true );
+		if ( null !== $legacy && ! is_link( $legacy ) && is_dir( $legacy ) ) {
+			self::remove_files( $legacy, array_merge( array( self::LEGACY, 'render-0', 'render-1' ), array_keys( RuntimeStorage::PROTECTION ) ) );
+		}
+	}
+
+	private static function remove_files( string $directory, array $names ): void {
+		foreach ( $names as $name ) {
 			wp_delete_file( $directory . '/' . $name );
 		}
 
 		// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- Leave the directory in place if it contains other files.
 		@rmdir( $directory );
-	}
-
-	private static function storage_path(): ?string {
-		$uploads = wp_upload_dir( null, false );
-		if ( empty( $uploads['basedir'] ) ) {
-			return null;
-		}
-
-		return trailingslashit( $uploads['basedir'] ) . 'pelican-pdf-product-sheets-' . get_current_blog_id();
-	}
-
-	private function directory(): ?string {
-		$directory = self::storage_path();
-		if ( null === $directory || is_link( $directory ) ) {
-			return null;
-		}
-
-		if ( ! is_dir( $directory ) ) {
-			if ( ! wp_mkdir_p( dirname( $directory ) ) ) {
-				return null;
-			}
-			// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_mkdir -- Create with private permissions, including when downloads race to initialize storage.
-			@mkdir( $directory, 0700 );
-		}
-
-		// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- An unavailable directory must fail closed.
-		$mode = @fileperms( $directory );
-		if ( is_link( $directory ) || ! is_dir( $directory ) || false === $mode || 0 !== ( $mode & 0077 ) ) {
-			return null;
-		}
-
-		foreach ( self::PROTECTION as $name => $content ) {
-			$path = $directory . '/' . $name;
-			if ( is_link( $path ) || ( file_exists( $path ) && ! is_file( $path ) ) ) {
-				return null;
-			}
-			// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- These access rules must be created locally alongside the lock files.
-			if ( ! is_file( $path ) && false === @file_put_contents( $path, $content, LOCK_EX ) ) {
-				return null;
-			}
-		}
-
-		return $directory;
 	}
 
 	/** @return resource|false */

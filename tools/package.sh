@@ -18,7 +18,8 @@ slug=pelican-pdf-product-sheets
 stage="$work/$slug"
 mkdir -p "$stage/vendor/composer" "$stage/docs"
 cp -R assets blocks src templates "$stage/"
-cp pelican-pdf-product-sheets.php uninstall.php readme.txt LICENSE THIRD-PARTY-LICENSES.md "$stage/"
+cp pelican-pdf-product-sheets.php uninstall.php readme.txt LICENSE composer.json composer.lock "$stage/"
+cp THIRD-PARTY-LICENSES.md "$stage/THIRD-PARTY-LICENSES.txt"
 cp docs/DEJAVU-LICENSE.txt "$stage/docs/"
 
 cp -R vendor/dompdf vendor/masterminds vendor/sabberworm "$stage/vendor/"

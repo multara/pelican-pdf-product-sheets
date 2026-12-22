@@ -20,7 +20,7 @@ The block metadata is in `blocks/download/block.json`. The readable `blocks/down
 
 Published simple and parent variable products qualify when catalog-visible and publicly viewable. WooCommerce’s Coming Soon setting also closes public downloads. Parent variable sheets use parent information and omit variation pricing. Download links address a product ID on the store’s own endpoint. Successful public responses are attachments with private no-store caching. Administrative inline and attachment previews require WooCommerce management capability, permission to edit the product, and the matching nonce.
 
-Each web node allows up to 20 generation requests per remote address and 60 per store in a one-minute window. Quota storage is private under PHP’s temporary directory. Reverse proxies should supply the trusted client address as `REMOTE_ADDR` at the web-server layer. On multi-node stores, enforce any shared quotas at the edge. Pelican returns HTTP 429 when a quota is exhausted and 503 when the local quota store is unavailable. Rendering also has image, markup, page and output limits, plus an elapsed-time check during PDF layout.
+The download limiter allows up to 20 generation requests per client IP and 60 per store in a one-minute window. Quota counters are stored as private JSON in the plugin’s protected WordPress uploads directory. Reverse proxies should supply the trusted client address as `REMOTE_ADDR` at the web-server layer. On multi-node stores, enforce any shared quotas at the edge. Pelican returns HTTP 429 when a quota is exhausted and 503 when the local quota store is unavailable. Rendering also has image, markup, page and output limits, plus an elapsed-time check during PDF layout.
 
 ## Integration fixture
 

@@ -4,7 +4,7 @@ Tags: woocommerce, pdf, product sheet, printable, catalog
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -34,7 +34,7 @@ The [public source repository](https://github.com/multara/pelican-pdf-product-sh
 3. Open WooCommerce > Product Sheets. Use General for placement, paper size, margins and product fields, Branding for store details, and Templates to preview a product.
 4. Open an eligible product page to check the download link. For manual placement, add the Pelican PDF Download block or the [pelican_pdf] shortcode.
 
-PHP requires DOM, mbstring, iconv and GD with JPEG and PNG support. Pelican also needs writable WordPress uploads and a writable system temporary directory outside the site and web roots.
+PHP requires DOM, mbstring, iconv and GD with JPEG and PNG support. Pelican also needs writable WordPress uploads for download limits and temporary PDF rendering files.
 
 == Frequently Asked Questions ==
 
@@ -70,6 +70,9 @@ Settings are retained by default. Select the removal option under General before
 4. An eligible WooCommerce product page with its PDF download link.
 
 == Changelog ==
+
+= 1.0.2 =
+* Store download counters as private JSON and keep PDF render files in protected WordPress uploads storage.
 
 = 1.0.1 =
 * Moved download limits to protected WordPress uploads storage and added uninstall cleanup. PDF responses now respect WordPress debug settings.

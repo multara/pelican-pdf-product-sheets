@@ -7,6 +7,7 @@
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
+require_once __DIR__ . '/src/Core/RuntimeStorage.php';
 require_once __DIR__ . '/src/Frontend/DownloadLimit.php';
 
 $pelican_uninstall_site = static function () {

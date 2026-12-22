@@ -34,8 +34,8 @@ The audit found no runtime telemetry, license gating, external PDF service, remo
 
 ## Remaining limits and release checks
 
-- Route concurrency and rate counters are local to a host and temp directory. A horizontally scaled site should enforce a shared edge quota. On shared-IP networks, public users can share a client's quota.
-- A hard kill or host crash can leave a mode-0700 render directory in system temporary storage. The host's temporary-file policy should clear abandoned render directories. Pelican renders in memory, without maintaining a PDF cache.
+- Render slots and rate counters are shared by processes that use the same site uploads storage and support file locking. A horizontally scaled site should enforce a shared edge quota. On shared-IP networks, public users can share a client's quota.
+- A hard kill or host crash can leave a mode-0700 render work directory under the plugin's uploads folder. Pelican renders in memory, without maintaining a PDF cache.
 - The public PDF uses the store's price basis and currency. It does not calculate personalized pricing or selected-variation sheets. Membership, role-based catalog access and other visibility extensions need their own staging checks.
 - Full multisite lifecycle and network activation, Apache and PHP-FPM hosting, restrictive `open_basedir`, offloaded media services, distributed throttling, PHP 8.5, broad third-party theme compatibility and complex-script PDF layout were not verified.
 - Final staging should check the Media Library picker and PDF iframe in target browsers, run a keyboard and screen-reader pass, and visually inspect long and branded PDFs with the target site's data. Confirm the WordPress.org account, assigned slug, listing screenshots and source availability before submission. No submission or publishing was performed.

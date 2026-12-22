@@ -6,7 +6,7 @@ use Dompdf\Dompdf;
 use Dompdf\Image\Cache;
 use Dompdf\Options;
 use InvalidArgumentException;
-use Pelican\Core\Input;
+use Pelican\Core\RuntimeStorage;
 use ReflectionClass;
 use RuntimeException;
 
@@ -115,19 +115,12 @@ final class DompdfEngine implements PdfEngineInterface {
 	}
 
 	private function scratch_directory(): string {
-		$temp = realpath( sys_get_temp_dir() );
-		$site = realpath( ABSPATH );
-		$web  = Input::document_root();
-		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_is_writable -- Dompdf needs a writable local, private directory.
-		if ( false === $temp || ! is_writable( $temp ) ) {
-			throw new RuntimeException( 'A private writable temporary directory is required.' );
+		$directory = RuntimeStorage::directory();
+		if ( null === $directory ) {
+			throw new RuntimeException( 'A private writable uploads directory is required.' );
 		}
-		foreach ( array( $site, $web ) as $root ) {
-			if ( false !== $root && str_starts_with( $temp . DIRECTORY_SEPARATOR, rtrim( $root, DIRECTORY_SEPARATOR ) . DIRECTORY_SEPARATOR ) ) {
-				throw new RuntimeException( 'Temporary storage must be outside the web root.' );
-			}
-		}
-		$scratch = $temp . DIRECTORY_SEPARATOR . 'pelican-' . bin2hex( random_bytes( 16 ) );
+
+		$scratch = $directory . DIRECTORY_SEPARATOR . 'render-work-' . bin2hex( random_bytes( 16 ) );
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_mkdir, WordPress.PHP.NoSilencedErrors.Discouraged -- Atomic creation of a mode 0700 scratch path.
 		if ( ! @mkdir( $scratch, 0700 ) ) {
 			throw new RuntimeException( 'A private temporary directory could not be created.' );

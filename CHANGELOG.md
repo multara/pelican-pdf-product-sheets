@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+- Store download counters as private JSON with an unpredictable filename and remove the previous quota file on first successful update.
+- Keep temporary PDF render files in protected WordPress uploads storage.
+
 ## 1.0.1
 
 - Store rate limits and render locks in protected per-site WordPress uploads storage and remove them on uninstall.

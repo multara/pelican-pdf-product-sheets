@@ -31,6 +31,33 @@ if ( isset( $argv[2] ) && ( ! class_exists( PelicanPdfVendor\Dompdf\Dompdf::clas
 	throw new RuntimeException( 'The installed package did not load its own engine.' );
 }
 
+// Use a disposable uploads base for the standalone PDF renderer.
+function wp_upload_dir(): array {
+	static $base;
+	if ( ! isset( $base ) ) {
+		$base = sys_get_temp_dir() . '/pelican-test-' . bin2hex( random_bytes( 8 ) );
+		register_shutdown_function(
+			static function () use ( $base ): void {
+				$directory = $base . '/pelican-pdf-product-sheets';
+				foreach ( array_keys( Pelican\Core\RuntimeStorage::PROTECTION ) as $file ) {
+					unlink( $directory . '/' . $file );
+				}
+				rmdir( $directory );
+				rmdir( $base );
+			}
+		);
+	}
+	return array( 'basedir' => $base );
+}
+
+function wp_mkdir_p( string $path ): bool {
+	return is_dir( $path ) || mkdir( $path, 0700, true );
+}
+
+function trailingslashit( string $path ): string {
+	return rtrim( $path, '/\\' ) . '/';
+}
+
 // Minimal WordPress text functions for the standalone Classic renderer test.
 function __( string $text, string $domain = '' ): string {
 	return $text;
@@ -248,7 +275,7 @@ $tests = array(
 	},
 	'Dompdf rejects oversized pagination and cleans scratch after failure' => static function () {
 		$engine = new DompdfEngine( ABSPATH . 'vendor/dompdf/dompdf' );
-		$before = glob( sys_get_temp_dir() . '/pelican-*', GLOB_ONLYDIR );
+		$before = glob( wp_upload_dir()['basedir'] . '/pelican-pdf-product-sheets/render-work-*', GLOB_ONLYDIR );
 		$html   = '<html><body><p>First page</p>' . str_repeat( '<p style="page-break-before: always">Next page</p>', 40 ) . '</body></html>';
 		try {
 			$engine->render( $html, 'a4' );
@@ -256,7 +283,7 @@ $tests = array(
 		} catch ( RuntimeException $exception ) {
 			check( 'Document exceeds the page limit.' === $exception->getMessage(), 'Unexpected render exception' );
 		}
-		check( $before === glob( sys_get_temp_dir() . '/pelican-*', GLOB_ONLYDIR ), 'Render failure leaked a scratch directory' );
+		check( $before === glob( wp_upload_dir()['basedir'] . '/pelican-pdf-product-sheets/render-work-*', GLOB_ONLYDIR ), 'Render failure leaked a scratch directory' );
 	},
 );
 
