@@ -23,6 +23,9 @@ cp THIRD-PARTY-LICENSES.md "$stage/THIRD-PARTY-LICENSES.txt"
 cp docs/DEJAVU-LICENSE.txt "$stage/docs/"
 
 cp -R vendor/dompdf vendor/masterminds vendor/sabberworm "$stage/vendor/"
+# Retain upstream author credits as plain text in the installation archive.
+mv "$stage/vendor/dompdf/dompdf/AUTHORS.md" "$stage/vendor/dompdf/dompdf/AUTHORS.txt"
+mv "$stage/vendor/dompdf/php-svg-lib/AUTHORS.md" "$stage/vendor/dompdf/php-svg-lib/AUTHORS.txt"
 find "$stage/vendor" -type f \( \
 	-name 'README.md' -o -name 'CHANGELOG.md' -o -name 'RELEASE.md' -o \
 	-name 'SECURITY.md' -o -name 'UPGRADING.md' -o -name 'composer.json' \
@@ -47,12 +50,18 @@ cp -R "$work/scoped/." "$stage/"
 cp "$root/tools/package-autoload.php" "$stage/vendor/autoload.php"
 
 "${TEST_PHP:-php}" -d memory_limit=128M "$root/tests/run.php" "$stage" "$root/vendor/autoload.php"
+
+archive_files() {
+	find "$slug" \( -iname '.codex' -o -iname '.agents' \) -prune -o \
+		-type f ! -iname 'AGENTS.md' ! -iname 'CODEX.md' ! -name '.DS_Store' "$@" -print
+}
+
 mkdir -p "$(dirname "$output")"
 (
 	cd "$work"
 	# Stable timestamps and entry order make runs from the same inputs reproducible.
 	find "$slug" -type f -exec touch -t 200001010000 {} +
-	find "$slug" -type f | LC_ALL=C sort | zip -q -X "$work/plugin.zip" -@
+	archive_files ! -iname '*.md' | LC_ALL=C sort | zip -q -X "$work/plugin.zip" -@
 )
 mv "$work/plugin.zip" "$output"
 printf '%s\n' "$output"
@@ -72,7 +81,7 @@ if [ -n "${SOURCE_ZIP:-}" ]; then
 	(
 		cd "$work/source"
 		find "$slug" -type f -exec touch -t 200001010000 {} +
-		find "$slug" -type f | LC_ALL=C sort | zip -q -X "$work/source.zip" -@
+		archive_files | LC_ALL=C sort | zip -q -X "$work/source.zip" -@
 	)
 	mv "$work/source.zip" "$source_zip"
 	printf '%s\n' "$source_zip"
